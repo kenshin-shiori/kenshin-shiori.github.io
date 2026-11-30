@@ -1,0 +1,78 @@
+:root {
+  --ink: #1f2933;
+  --sub: #52606d;
+  --line: #d9e2ec;
+  --bg-soft: #f5f7fa;
+  --accent: #2f6f5e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif;
+  color: var(--ink);
+  line-height: 1.8;
+  font-size: 17px;
+}
+main, header, footer { max-width: 680px; margin: 0 auto; padding: 0 20px; }
+header { padding-top: 24px; font-weight: 700; }
+header a { color: var(--ink); text-decoration: none; }
+h1 { font-size: 1.6rem; line-height: 1.4; margin: 32px 0 12px; }
+h2 { font-size: 1.25rem; margin: 40px 0 8px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+h3 { font-size: 1.05rem; margin: 24px 0 4px; }
+p, li { margin: 8px 0; }
+.lead { color: var(--sub); }
+.box { background: var(--bg-soft); border: 1px solid var(--line); padding: 16px 20px; margin: 20px 0; }
+.not-do li { list-style: "× "; }
+.cta {
+  border: 2px solid var(--accent);
+  padding: 20px;
+  margin: 32px 0;
+}
+.button {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  padding: 12px 24px;
+  text-decoration: none;
+  font-weight: 700;
+}
+.small { font-size: 0.85rem; color: var(--sub); }
+.sources li { font-size: 0.85rem; }
+footer { margin-top: 48px; padding-bottom: 40px; border-top: 1px solid var(--line); font-size: 0.85rem; color: var(--sub); }
+
+/* ヒーロー: 何のアプリかを1画面で伝える */
+.hero { margin: 24px 0 8px; }
+.tag { display: inline-block; font-size: 0.8rem; color: var(--accent); border: 1px solid var(--accent); padding: 2px 10px; margin: 0; }
+.hero h1 { font-size: 1.9rem; margin-top: 12px; }
+.lead-strong { font-size: 1.05rem; }
+.center { text-align: center; }
+
+/* 画面のイメージ */
+.phone {
+  width: 280px; margin: 20px auto 8px; padding: 14px 12px 18px;
+  border: 8px solid #26323d; border-radius: 28px; background: #f5f7fa;
+  font-size: 0.82rem; line-height: 1.5;
+}
+.notice { background: #fff; border-left: 4px solid var(--accent); padding: 8px 10px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.notice-app { display: block; font-size: 0.7rem; color: var(--sub); }
+.notice-body { font-weight: 700; }
+.screen-title { font-weight: 700; margin: 4px 2px 8px; }
+.item { background: #fff; border: 1px solid var(--line); padding: 8px 10px; margin-bottom: 8px; }
+.item-name { font-weight: 700; }
+.item-row { display: flex; justify-content: space-between; gap: 8px; color: var(--sub); }
+.item-row span:last-child { color: var(--ink); }
+.item-state { margin-top: 6px; font-size: 0.75rem; font-weight: 700; padding: 2px 8px; display: inline-block; }
+.item-state.todo { background: #fdecea; color: #a23b2a; }
+.item-state.done { background: #e6f2ee; color: var(--accent); }
+
+/* 3ステップ */
+.steps { list-style: none; padding: 0; display: grid; gap: 12px; counter-reset: s; }
+.steps li { border: 1px solid var(--line); padding: 14px 16px; display: grid; grid-template-columns: 48px 1fr; column-gap: 12px; align-items: start; counter-increment: s; }
+.steps svg { width: 40px; height: 40px; color: var(--accent); grid-row: span 2; }
+.steps strong::before { content: counter(s) ". "; }
+.steps span { color: var(--sub); font-size: 0.95rem; }
+@media (min-width: 640px) {
+  .steps { grid-template-columns: repeat(3, 1fr); }
+  .steps li { grid-template-columns: 1fr; text-align: center; }
+  .steps svg { margin: 0 auto 6px; grid-row: auto; }
+}
